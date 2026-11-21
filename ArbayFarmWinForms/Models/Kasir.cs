@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ArbayFarmWinForms.Models
+﻿namespace ArbayFarmWinForms.Models
 {
-    internal class Kasir
+    public class Kasir : Pengguna
     {
+        public override string HakAkses()
+        {
+            return "Kasir";
+        }
     }
 }

@@ -1,10 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ArbayFarmWinForms.Models
+﻿namespace ArbayFarmWinForms.Models
 {
-    internal class Pengguna
+    public abstract class Pengguna
     {
+        public int Id { get; set; }
+        public string Username { get; set; } = "";
+        public string Password { get; set; } = "";
+        public string Nama { get; set; } = "";
+
+        public abstract string HakAkses();
     }
 }

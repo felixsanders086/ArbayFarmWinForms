@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ArbayFarmWinForms.Models
+﻿namespace ArbayFarmWinForms.Models
 {
-    internal class Admin
+    public class Admin : Pengguna
     {
+        public override string HakAkses()
+        {
+            return "Admin";
+        }
     }
 }

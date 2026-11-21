@@ -1,10 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ArbayFarmWinForms.Models
+﻿namespace ArbayFarmWinForms.Models
 {
-    internal class Transaksi
+    public class Transaksi
     {
+        public int Id { get; set; }
+        public DateTime Tanggal { get; set; }
+        public int? PelangganId { get; set; }
+        public int PenggunaId { get; set; }
+        public decimal Total { get; set; }
     }
 }

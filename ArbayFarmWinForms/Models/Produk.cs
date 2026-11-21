@@ -1,10 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ArbayFarmWinForms.Models
+﻿namespace ArbayFarmWinForms.Models
 {
-    internal class Produk
+    public class Produk
     {
+        public int Id { get; set; }
+        public string Nama { get; set; } = "";
+        public decimal Harga { get; set; }
+        public int Stok { get; set; }
+
+        public void TambahStok(int jumlah)
+        {
+            if (jumlah > 0)
+                Stok += jumlah;
+        }
+
+        public bool KurangiStok(int jumlah)
+        {
+            if (jumlah <= 0 || jumlah > Stok)
+                return false;
+
+            Stok -= jumlah;
+            return true;
+        }
     }
 }

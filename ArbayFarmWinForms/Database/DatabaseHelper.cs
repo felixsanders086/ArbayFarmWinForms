@@ -10,7 +10,7 @@ namespace ArbayFarmWinForms
             "Port=5432;" +
             "Database=arbay_farm_db;" +
             "Username=postgres;" +
-            "Password=PW.";
+            "Password=";
 
         public static NpgsqlConnection GetConnection()
         {
@@ -18,3 +18,4 @@ namespace ArbayFarmWinForms
         }
     }
 }
+    

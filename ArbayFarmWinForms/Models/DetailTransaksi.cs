@@ -1,10 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ArbayFarmWinForms.Models
+﻿namespace ArbayFarmWinForms.Models
 {
-    internal class DetailTransaksi
+    public class DetailTransaksi
     {
+        public int Id { get; set; }
+        public int TransaksiId { get; set; }
+        public int ProdukId { get; set; }
+        public string NamaProduk { get; set; } = "";
+        public int Jumlah { get; set; }
+        public decimal HargaSatuan { get; set; }
+        public decimal Subtotal { get; set; }
+
+        public void HitungSubtotal()
+        {
+            Subtotal = Jumlah * HargaSatuan;
+        }
     }
 }
