@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "mkVm2RBUDt8=",
+  "success": true,
+  "projectFilePath": "D:\\AAC.KULIAH\\PBO\\ArbayFarmWinForms-master\\ArbayFarmWinForms\\ArbayFarmWinForms.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Acer\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.0\\microsoft.extensions.dependencyinjection.abstractions.10.0.0.nupkg.sha512",
+    "C:\\Users\\Acer\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\10.0.0\\microsoft.extensions.logging.abstractions.10.0.0.nupkg.sha512",
+    "C:\\Users\\Acer\\.nuget\\packages\\npgsql\\10.0.3\\npgsql.10.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}
