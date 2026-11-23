@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ArbayFarmWinForms")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fe5e470bc4f721a784a0217005b6025e2ff5200f")]
 [assembly: System.Reflection.AssemblyProductAttribute("ArbayFarmWinForms")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ArbayFarmWinForms")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -37,7 +37,8 @@ namespace ArbayFarmWinForms.Services
 
             return daftarProduk;
         }
-
+        public class;
+        // adnjadnajwdaw
         // Menambahkan produk
         public void Tambah(Produk produk)
         {
