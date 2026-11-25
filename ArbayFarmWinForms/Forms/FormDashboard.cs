@@ -14,5 +14,25 @@ namespace ArbayFarmWinForms.Forms
         {
             InitializeComponent();
         }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label7_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label9_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dgvStokDashboard_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }
