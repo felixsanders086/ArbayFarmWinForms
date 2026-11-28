@@ -1,5 +1,4 @@
-﻿
-using Npgsql;
+﻿using Npgsql;
 using ArbayFarmWinForms.Models;
 
 namespace ArbayFarmWinForms.Services
@@ -103,6 +102,44 @@ namespace ArbayFarmWinForms.Services
                     cmd.ExecuteNonQuery();
                 }
             }
+        }
+
+        // Menampilkan riwayat transaksi milik satu pelanggan
+        public List<Transaksi> GetRiwayat(int pelangganId)
+        {
+            List<Transaksi> daftar = new List<Transaksi>();
+
+            using (var conn = DatabaseHelper.GetConnection())
+            {
+                conn.Open();
+
+                string query = @"SELECT id, tanggal, pelanggan_id, pengguna_id, total
+                                 FROM transaksi
+                                 WHERE pelanggan_id = @pelanggan_id
+                                 ORDER BY tanggal DESC";
+
+                using (var cmd = new NpgsqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@pelanggan_id", pelangganId);
+
+                    using (var reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            daftar.Add(new Transaksi
+                            {
+                                Id = Convert.ToInt32(reader["id"]),
+                                Tanggal = Convert.ToDateTime(reader["tanggal"]),
+                                PelangganId = Convert.ToInt32(reader["pelanggan_id"]),
+                                PenggunaId = Convert.ToInt32(reader["pengguna_id"]),
+                                Total = Convert.ToDecimal(reader["total"])
+                            });
+                        }
+                    }
+                }
+            }
+
+            return daftar;
         }
     }
 }
