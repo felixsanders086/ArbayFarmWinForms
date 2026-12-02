@@ -6,6 +6,7 @@
         public string Nama { get; set; } = "";
         public decimal Harga { get; set; }
         public int Stok { get; set; }
+        public string Satuan { get; set; } = "butir";
 
         public void TambahStok(int jumlah)
         {

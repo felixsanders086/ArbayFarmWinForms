@@ -27,7 +27,8 @@ namespace ArbayFarmWinForms.Services
                             Id = Convert.ToInt32(reader["id"]),
                             Nama = reader["nama"].ToString()!,
                             Harga = Convert.ToDecimal(reader["harga"]),
-                            Stok = Convert.ToInt32(reader["stok"])
+                            Stok = Convert.ToInt32(reader["stok"]),
+                            Satuan = reader["satuan"].ToString() ?? "butir"
                         };
 
                         daftarProduk.Add(produk);
@@ -45,14 +46,15 @@ namespace ArbayFarmWinForms.Services
             {
                 conn.Open();
 
-                string query = @"INSERT INTO produk (nama, harga, stok)
-                                 VALUES (@nama, @harga, @stok)";
+                string query = @"INSERT INTO produk (nama, harga, stok, satuan)
+                                 VALUES (@nama, @harga, @stok, @satuan)";
 
                 using (var cmd = new NpgsqlCommand(query, conn))
                 {
                     cmd.Parameters.AddWithValue("@nama", produk.Nama);
                     cmd.Parameters.AddWithValue("@harga", produk.Harga);
                     cmd.Parameters.AddWithValue("@stok", produk.Stok);
+                    cmd.Parameters.AddWithValue("@satuan", produk.Satuan);
 
                     cmd.ExecuteNonQuery();
                 }
@@ -69,7 +71,8 @@ namespace ArbayFarmWinForms.Services
                 string query = @"UPDATE produk
                                  SET nama = @nama,
                                      harga = @harga,
-                                     stok = @stok
+                                     stok = @stok,
+                                     satuan = @satuan
                                  WHERE id = @id";
 
                 using (var cmd = new NpgsqlCommand(query, conn))
@@ -78,6 +81,7 @@ namespace ArbayFarmWinForms.Services
                     cmd.Parameters.AddWithValue("@nama", produk.Nama);
                     cmd.Parameters.AddWithValue("@harga", produk.Harga);
                     cmd.Parameters.AddWithValue("@stok", produk.Stok);
+                    cmd.Parameters.AddWithValue("@satuan", produk.Satuan);
 
                     cmd.ExecuteNonQuery();
                 }

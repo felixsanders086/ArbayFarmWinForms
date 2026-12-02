@@ -1,0 +1,418 @@
+             LAPORAN PROJECT AKHIR
+
+    PEMROGRAMAN BERORIENTASI OBJEK (PBO)
+
+            SISTEM MANAJEMEN PENJUALAN
+                TELUR PUYUH ARBAY FARM
+
+          Disusun oleh:
+
+NO  Nama                      Nim
+
+1   Arya Achsan Javier        252410103087
+
+2   Felix Sanders        Hermans 252410103066
+    Manurung
+
+3   Achmed Ghofar Anis Putra  252410103101
+    Rusbandi
+
+4   Sidiq Panji Sembodo       252410103108
+
+    Dosen Pengampu: Dr. Brian Rizqi Paradisiaca Darnoto S.Kom. M.Kom.
+
+           UNIVERSITAS JEMBER
+      FAKULTAS ILMU KOMPUTER
+    PROGRAM STUDI INFORMATIKA
+       TAHUN AKADEMIK 2026/2027
+
+          1
+2
+                                  DAFTAR ISI
+
+BAB I PENDAHULUAN ..................................................... 3
+1.1 Latar Belakang .................................................... 3
+1.2 Tujuan ............................................................ 4
+1.3 Batasan Masalah ................................................... 4
+1.4 Pembagian Kerja ................................................... 5
+BAB II ANALISIS DAN PERANCANGAN SISTEM ................................ 6
+2.1 Analisis Pengguna Sistem .......................................... 6
+2.2 Kebutuhan Fungsional .............................................. 6
+2.3 Kebutuhan Non-Fungsional .......................................... 7
+2.4 Rancangan Class ................................................... 7
+2.5 Struktur Basis Data ............................................... 8
+2.6 Rancangan Antarmuka ............................................... 9
+BAB III IMPLEMENTASI DAN KONSEP OOP ................................... 10
+3.1 Arsitektur dan Teknologi .......................................... 10
+3.2 Penerapan Konsep OOP .............................................. 10
+3.3 Relasi Antarobjek ................................................. 11
+BAB IV PROGRES DAN PENGUJIAN .......................................... 12
+4.1 Status Tahap Proyek ............................................... 12
+4.2 Progres per Anggota ............................................... 12
+4.3 Rencana Pengujian ................................................. 13
+BAB V PENUTUP ......................................................... 14
+5.1 Kesimpulan ........................................................ 14
+5.2 Saran Pengembangan ................................................ 14
+LAMPIRAN .............................................................. 15
+
+                                                 3
+                                      BAB I
+                               PENDAHULUAN
+
+1.1 Latar Belakang
+
+       Arbay Farm merupakan usaha peternakan puyuh yang menghasilkan dan
+menjual telur puyuh kepada pelanggan. Dalam kegiatan operasionalnya,
+pencatatan penjualan dan pengelolaan persediaan yang masih dilakukan secara
+manual dapat menimbulkan beberapa kendala. Stok produk menjadi lebih sulit
+dipantau, risiko kesalahan dalam perhitungan transaksi meningkat, dan proses
+penyusunan rekapitulasi penjualan membutuhkan waktu.
+
+       Permasalahan tersebut menunjukkan perlunya sistem yang dapat membantu
+kegiatan pengelolaan penjualan secara lebih terstruktur. Oleh karena itu,
+kelompok mengembangkan Sistem Manajemen Penjualan Telur Puyuh Arbay
+Farm sebagai aplikasi desktop yang mengintegrasikan pengelolaan produk dan
+stok, transaksi penjualan, data pelanggan, serta laporan penjualan.
+
+       Proyek ini dikembangkan dalam mata kuliah Pemrograman Berorientasi
+Objek dengan menggunakan bahasa pemrograman C#. Penerapan konsep Object-
+Oriented Programming (OOP) diharapkan dapat membuat struktur program lebih
+modular, memisahkan tanggung jawab setiap bagian, serta memudahkan proses
+pengembangan dan pemeliharaan aplikasi.
+
+1.2 Tujuan
+
+Tujuan dari pengembangan Sistem Manajemen Penjualan Telur Puyuh Arbay
+Farm adalah sebagai berikut:
+
+  · Membangun aplikasi manajemen penjualan telur puyuh berbasis C# dengan
+       menerapkan konsep Object-Oriented Programming (OOP).
+
+  · Menyediakan pencatatan produk, stok, pelanggan, dan transaksi penjualan
+       yang lebih terstruktur serta tersimpan di dalam database.
+
+  · Membantu proses perhitungan total transaksi secara otomatis dan
+       memperbarui stok setelah transaksi berhasil disimpan.
+
+  · Menyediakan rekapitulasi penjualan yang dapat ditinjau berdasarkan periode
+       harian dan bulanan.
+
+                                                 4
+1.3 Batasan Masalah
+
+Agar pembahasan proyek tetap terarah, ruang lingkup sistem dibatasi pada hal-hal
+berikut:
+
+  · Sistem difokuskan pada manajemen penjualan telur puyuh di Arbay Farm.
+  · Aplikasi dikembangkan dalam bentuk desktop menggunakan C# dan .NET
+
+       Windows Forms (WinForms).
+  · Fitur utama meliputi manajemen produk dan stok, transaksi penjualan,
+
+       manajemen data pelanggan, serta laporan penjualan.
+  · Sistem memiliki dua peran pengguna, yaitu Admin dan Kasir.
+  · Admin mengelola produk, stok, data pelanggan, dan melihat laporan; Kasir
+
+       mencatat transaksi penjualan serta mencetak nota.
+  · Penjualan online dan integrasi dengan layanan eksternal tidak termasuk dalam
+
+       cakupan proyek.
+
+1.4 Pembagian Kerja
+
+Pengerjaan proyek dibagi berdasarkan empat fitur utama agar setiap anggota
+memiliki tanggung jawab pengembangan yang jelas.
+
+NO  Nama                   Nim           Fitur
+
+1   Arya Achsan Javier 252410103087      Manajemen Produk dan
+                                         Stok
+
+2   Felix  Sanders         252410103066  Transaksi Penjualan
+
+    Hermans Manurung
+
+3   Achmed Ghofar Anis     252410103101  Manajemen          Data
+    Putra Rusbandi
+                                         Pelanggan
+
+4   Sidiq Panji Sembodo 252410103108     Laporan Penjualan
+
+                        5
+                               BAB II
+       ANALISIS DAN PERANCANGAN SISTEM
+
+2.1 Analisis Pengguna Sistem
+
+Sistem dirancang untuk digunakan oleh dua jenis pengguna yang memiliki hak
+
+akses dan tanggung jawab berbeda.
+
+       Pengguna                       Peran dan Tanggung Jawab
+
+Admin                         Mengelola data produk dan stok, mengelola data
+Kasir                         pelanggan, serta melihat laporan penjualan.
+                              Mencatat transaksi penjualan, memilih produk dan jumlah
+                              pembelian, serta mencetak nota transaksi.
+
+2.2 Kebutuhan Fungsional
+
+Kebutuhan fungsional menjelaskan layanan utama yang harus disediakan oleh
+sistem. Berdasarkan rancangan proyek, kebutuhan fungsional meliputi:
+
+  1. Pengguna dapat masuk ke dalam sistem sesuai dengan peran yang dimiliki.
+  2. Admin dapat menambah, mengubah, menghapus, dan melihat data produk
+
+       telur puyuh beserta harga dan stok.
+  3. Kasir dapat membuat transaksi penjualan dengan memilih produk dan
+
+       menentukan jumlah pembelian.
+  4. Sistem menghitung total transaksi secara otomatis berdasarkan produk dan
+
+       jumlah yang dipilih.
+  5. Stok produk berkurang secara otomatis setelah transaksi berhasil disimpan.
+  6. Admin dapat mengelola data pelanggan dan melihat riwayat pembeliannya.
+  7. Admin dapat melihat rekapitulasi penjualan harian dan bulanan.
+
+2.3 Kebutuhan Non-Fungsional
+
+  · Antarmuka sistem mudah dipahami dan digunakan oleh pegawai yang tidak
+       memiliki latar belakang teknis.
+
+  · Data produk, pelanggan, dan transaksi disimpan secara konsisten di dalam
+       database.
+
+  · Struktur kode dibuat terorganisasi dan modular sehingga dapat dipahami,
+       dikembangkan, serta dipelihara oleh anggota kelompok.
+
+                                   6
+2.4 Rancangan Class
+
+Rancangan class menggambarkan objek utama yang dibutuhkan dalam sistem
+beserta atribut dan method yang menjadi tanggung jawabnya. Daftar berikut
+mengikuti rancangan pada dokumen kemajuan proyek dan perlu disesuaikan
+kembali dengan class diagram final kelompok.
+
+               Class                 Atribut Utama                         Method Utama
+
+Pengguna (abstrak)       id, username, password, nama          Login(), HakAkses()
+Admin : Pengguna         Mewarisi atribut dari Pengguna        KelolaProduk(), LihatLaporan()
+Kasir : Pengguna         Mewarisi atribut dari Pengguna        BuatTransaksi()
+Produk                   id, nama, harga, stok                 TambahStok(), KurangiStok()
+Pelanggan                id, nama, telepon, alamat             RiwayatPembelian()
+Transaksi                id, tanggal, pelanggan, kasir, total  HitungTotal(), Simpan()
+DetailTransaksi          id, produk, jumlah, subtotal          HitungSubtotal()
+
+2.5 Struktur Basis Data
+
+Basis data dirancang untuk menyimpan informasi pengguna, produk, pelanggan,
+
+transaksi, dan rincian setiap transaksi. Struktur tabel utama yang tercantum pada
+dokumen proyek adalah sebagai berikut:
+
+                  Tabel                               Kolom Utama
+
+pengguna                 id (PK), username, password, nama, peran
+produk                   id (PK), nama, harga, stok
+pelanggan                id (PK), nama, telepon, alamat
+transaksi                id (PK), tanggal, pelanggan_id (FK), pengguna_id (FK), total
+detail_transaksi         id (PK), transaksi_id (FK), produk_id (FK), jumlah, subtotal
+
+Relasi data dirancang dengan ketentuan bahwa satu pelanggan dapat memiliki
+banyak transaksi, sedangkan satu transaksi dapat memiliki banyak detail transaksi.
+Setiap detail transaksi mengacu pada produk yang dipilih dalam transaksi
+tersebut.
+
+2.6 Rancangan Antarmuka
+
+Antarmuka aplikasi dirancang menggunakan .NET Windows Forms. Form yang
+direncanakan dalam sistem meliputi:
+
+  · Login
+  · Dashboard
+  · Data Produk
+  · Transaksi Penjualan
+
+                         7
+  · Data Pelanggan
+  · Laporan Penjualan
+Tampilan akhir setiap form perlu dilengkapi dengan screenshot aplikasi pada
+bagian lampiran setelah implementasi selesai.
+
+                                                 8
+                              BAB III
+          IMPLEMENTASI DAN KONSEP OOP
+
+3.1 Arsitektur dan Teknologi
+
+Berdasarkan rancangan proyek, aplikasi menggunakan pendekatan Model-
+
+View-Controller (MVC). Model berisi class entitas dan bagian yang berhubungan
+
+dengan pengelolaan data. View merupakan antarmuka yang ditampilkan melalui
+
+form Windows Forms. Controller menangani logika bisnis dan menghubungkan
+
+interaksi pada View dengan Model.
+
+Teknologi yang tercantum dalam rancangan awal proyek adalah sebagai
+
+berikut:
+
+                 Komponen                            Teknologi / Keterangan
+
+Bahasa pemrograman                 C#
+Antarmuka                          .NET Windows Forms (WinForms)
+Database                           PostgreSQL
+Version control                    Git / GitHub
+
+3.2 Penerapan Konsep Object-Oriented Programming
+
+Konsep OOP digunakan untuk membangun struktur program yang membagi
+
+sistem ke dalam class sesuai tanggung jawabnya. Penerapan konsep yang
+
+direncanakan dalam proyek meliputi:
+
+                  Konsep                         Penerapan dalam Proyek
+Encapsulation
+Inheritance                   Atribut pada class dibuat private dan diakses melalui
+Polymorphism                  properti agar pengelolaan data dapat dikendalikan.
+Association                   Class Admin dan Kasir mewarisi atribut serta perilaku
+                              umum dari class Pengguna.
+Composition                   Hak akses dan menu untuk setiap peran dapat memiliki
+                              implementasi berbeda melalui method yang dioverride.
+                              Class Transaksi memiliki hubungan dengan Pelanggan
+                              dan Kasir yang terlibat dalam transaksi.
+                              Satu objek Transaksi tersusun atas beberapa objek
+                              DetailTransaksi yang merepresentasikan rincian
+                              pembelian.
+
+                                     9
+3.3 Relasi Antarobjek
+       Relasi antarobjek menunjukkan keterkaitan objek yang bekerja sama dalam
+
+proses penjualan. Objek Transaksi berhubungan dengan Pelanggan untuk
+mencatat pihak yang melakukan pembelian dan dengan pengguna berperan Kasir
+untuk mencatat petugas yang memproses transaksi. Sementara itu,
+DetailTransaksi menjadi bagian dari Transaksi karena menyimpan rincian produk,
+jumlah, dan subtotal untuk setiap transaksi.
+
+       Hubungan tersebut perlu dicocokkan dengan implementasi class dan
+diagram final. Penamaan relasi serta jenis relasi UML pada laporan akhir harus
+mengikuti diagram yang benar-benar dibuat oleh kelompok.
+
+                                                10
+                                         BAB IV
+                    PROGRES DAN PENGUJIAN SISTEM
+
+4.1 Status Tahap Proyek
+
+Berdasarkan dokumen kemajuan proyek, tahap identifikasi ide dan perancangan
+telah dinyatakan selesai. Tahap implementasi masih berjalan, sedangkan validasi
+belum dimulai pada saat dokumen kemajuan tersebut disusun.
+
+             Tahap                            Kegiatan                              Status
+Ide                                                                     Selesai
+Desain                 Identifikasi masalah, pengguna, dan kebutuhan    Selesai
+Implementasi           sistem                                           Berjalan (35%)
+Validasi               Kebutuhan sistem, class diagram, struktur data,  Berjalan
+                       dan rancangan antarmuka
+                       Pengembangan kode C#, database, dan GUI
+                       untuk setiap fitur
+                       Pengujian sistem, perbaikan kesalahan, dan
+                       persiapan demonstrasi
+
+4.2 Progres per Anggota
+
+Rincian pekerjaan dan persentase pada tabel berikut perlu diperbarui berdasarkan
+hasil implementasi aktual masing-masing anggota. Dokumen kemajuan yang
+menjadi sumber belum memuat rincian pekerjaan dan persentase tersebut.
+
+         Anggota                   Fitur    Pekerjaan yang Telah Diselesaikan  Progres
+                       Produk dan Stok
+Arya Achsan Javier     Transaksi Penjualan
+Felix Sanders Hermans
+Manurung               Data Pelanggan
+Achmed Ghofar Anis     Laporan Penjualan
+Putra Rusbandi
+Sidiq Panji Sembodo
+
+4.3 Rencana Pengujian
+
+Pengujian direncanakan dilakukan pada setiap fitur setelah implementasi selesai,
+
+kemudian dilanjutkan dengan pengujian integrasi antarfitur. Skenario pengujian
+
+utama yang telah dirumuskan adalah sebagai berikut:
+
+             No.              Skenario Pengujian                    Hasil yang Diharapkan
+1
+2                      Login menggunakan akun           Menu yang ditampilkan sesuai dengan peran
+3                      Admin dan Kasir                  pengguna.
+4                      Menambah, mengubah, dan          Data produk tersimpan dan perubahan
+                       menghapus produk                 tercermin pada database.
+                       Membuat transaksi dengan         Total transaksi dihitung dengan benar dan
+                       beberapa produk                  stok berkurang setelah transaksi tersimpan.
+                       Melakukan transaksi ketika stok  Sistem menolak transaksi dan menampilkan
+                       tidak mencukupi                  pesan informasi.
+
+                                            11
+5  Melihat laporan penjualan harian Rekapitulasi sesuai dengan data transaksi
+
+   dan bulanan      yang tersimpan.
+
+                12
+                                      BAB V
+                                   PENUTUP
+
+5.1 Kesimpulan
+       Sistem Manajemen Penjualan Telur Puyuh Arbay Farm dirancang sebagai
+
+aplikasi desktop untuk membantu pengelolaan produk dan stok, transaksi
+penjualan, data pelanggan, serta laporan penjualan. Sistem memiliki dua peran
+pengguna, yaitu Admin dan Kasir, dengan pembagian tanggung jawab sesuai
+kebutuhan operasional.
+
+       Perancangan sistem telah mencakup kebutuhan fungsional dan non-
+fungsional, rancangan class, struktur basis data, rancangan antarmuka, serta
+penerapan konsep OOP seperti encapsulation, inheritance, polymorphism,
+association, dan composition. Berdasarkan dokumen kemajuan proyek, tahap ide
+dan desain telah selesai, sedangkan implementasi masih berjalan dan validasi
+direncanakan setelah implementasi selesai.
+5.2 Saran Pengembangan
+
+  · Melengkapi seluruh fitur sesuai kebutuhan fungsional dan memastikan setiap
+       modul dapat terintegrasi.
+
+  · Memastikan struktur class, relasi basis data, dan antarmuka sesuai dengan
+       implementasi program yang sebenarnya.
+
+  · Melakukan pengujian pada setiap fitur dan pengujian integrasi sebelum
+       aplikasi didemonstrasikan.
+
+  · Melengkapi dokumentasi dengan screenshot antarmuka, diagram final, hasil
+       pengujian, serta tautan repositori kode.
+
+                                                13
+                                  LAMPIRAN
+
+Lampiran berikut disediakan untuk menempatkan dokumentasi visual dan bukti
+implementasi proyek. Ganti setiap area petunjuk dengan gambar atau informasi
+final kelompok.
+A. Screenshot Antarmuka Aplikasi
+Tampilan FormLogin
+
+                                                14
+Tampilan FormDashboard
+B. Class Diagram
+
+                                                15
+C. Use Case Diagram
+
+D. ERD Database
+E. Activity Diagram
+
+                                                16
+17
+

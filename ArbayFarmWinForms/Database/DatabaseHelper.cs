@@ -1,21 +1,31 @@
 ﻿
+using System.Text.Json;
 using Npgsql;
 
 namespace ArbayFarmWinForms
 {
-    public class DatabaseHelper
+    public static class DatabaseHelper
     {
-        private static string connectionString =
-            "Host=localhost;" +
-            "Port=5432;" +
-            "Database=arbay_farm_db;" +
-            "Username=postgres;" +
-            "Password=";
-
         public static NpgsqlConnection GetConnection()
         {
-            return new NpgsqlConnection(connectionString);
+            var configPath = Path.Combine(AppContext.BaseDirectory, "appsettings.json");
+            if (!File.Exists(configPath))
+            {
+                throw new FileNotFoundException(
+                    $"File konfigurasi database tidak ditemukan: {configPath}. Salin appsettings.example.json menjadi appsettings.json, lalu isi password PostgreSQL.",
+                    configPath);
+            }
+
+            using var config = JsonDocument.Parse(File.ReadAllText(configPath));
+            if (!config.RootElement.TryGetProperty("ConnectionStrings", out var connectionStrings)
+                || !connectionStrings.TryGetProperty("Default", out var defaultConnection)
+                || string.IsNullOrWhiteSpace(defaultConnection.GetString()))
+            {
+                throw new InvalidDataException(
+                    $"ConnectionStrings:Default belum diatur di {configPath}.");
+            }
+
+            return new NpgsqlConnection(defaultConnection.GetString());
         }
     }
 }
-    

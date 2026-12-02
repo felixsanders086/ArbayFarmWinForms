@@ -45,9 +45,9 @@ namespace ArbayFarmWinForms.Services
                         int transaksiId;
 
                         using (var cmd = new NpgsqlCommand(
-                            queryTransaksi, conn, transaction))
+                            queryTransaksi, conn, (NpgsqlTransaction)transaction))
                         {
-                            cmd.Parameters.AddWithValue("@tanggal", DateTime.Now);
+                            cmd.Parameters.AddWithValue("@tanggal", DateTime.SpecifyKind(DateTime.Now, DateTimeKind.Unspecified));
 
                             cmd.Parameters.AddWithValue(
                                 "@pelanggan_id",
@@ -73,7 +73,7 @@ namespace ArbayFarmWinForms.Services
                                 AND stok >= @jumlah";
 
                             using (var cmd = new NpgsqlCommand(
-                                queryStok, conn, transaction))
+                                queryStok, conn, (NpgsqlTransaction)transaction))
                             {
                                 cmd.Parameters.AddWithValue(
                                     "@jumlah", detail.Jumlah);
@@ -92,20 +92,21 @@ namespace ArbayFarmWinForms.Services
 
                             string queryDetail = @"
                                 INSERT INTO detail_transaksi
-                                (transaksi_id, produk_id, jumlah,
-                                 harga_satuan, subtotal)
+                                (transaksi_id, produk_id, nama_produk, jumlah,
+                                 harga_satuan, subtotal, satuan)
                                 VALUES
-                                (@transaksi_id, @produk_id, @jumlah,
-                                 @harga_satuan, @subtotal)";
+                                (@transaksi_id, @produk_id, @nama_produk, @jumlah,
+                                 @harga_satuan, @subtotal, @satuan)";
 
                             using (var cmd = new NpgsqlCommand(
-                                queryDetail, conn, transaction))
+                                queryDetail, conn, (NpgsqlTransaction)transaction))
                             {
                                 cmd.Parameters.AddWithValue(
                                     "@transaksi_id", transaksiId);
 
                                 cmd.Parameters.AddWithValue(
                                     "@produk_id", detail.ProdukId);
+                                cmd.Parameters.AddWithValue("@nama_produk", detail.NamaProduk);
 
                                 cmd.Parameters.AddWithValue(
                                     "@jumlah", detail.Jumlah);
@@ -115,6 +116,7 @@ namespace ArbayFarmWinForms.Services
 
                                 cmd.Parameters.AddWithValue(
                                     "@subtotal", detail.Subtotal);
+                                cmd.Parameters.AddWithValue("@satuan", detail.Satuan);
 
                                 cmd.ExecuteNonQuery();
                             }

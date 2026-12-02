@@ -9,6 +9,7 @@
         public int Jumlah { get; set; }
         public decimal HargaSatuan { get; set; }
         public decimal Subtotal { get; set; }
+        public string Satuan { get; set; } = "butir";
 
         public void HitungSubtotal()
         {

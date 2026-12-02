@@ -7,49 +7,47 @@ namespace ArbayFarmWinForms.Services
     {
         public Pengguna? Login(string username, string password)
         {
-            using (var conn = DatabaseHelper.GetConnection())
+            using var conn = DatabaseHelper.GetConnection();
+            conn.Open();
+
+            int userId;
+            string usernameValue;
+            string storedPassword;
+            string name;
+            string role;
+            using (var cmd = new NpgsqlCommand("SELECT id, username, password, nama, peran FROM pengguna WHERE username = @username", conn))
             {
-                conn.Open();
+                cmd.Parameters.AddWithValue("@username", username);
+                using var reader = cmd.ExecuteReader();
+                if (!reader.Read()) return null;
 
-                string query = @"SELECT id, username, password, nama, peran
-                                 FROM pengguna
-                                 WHERE username = @username
-                                 AND password = @password";
-
-                using (var cmd = new NpgsqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@username", username);
-                    cmd.Parameters.AddWithValue("@password", password);
-
-                    using (var reader = cmd.ExecuteReader())
-                    {
-                        if (reader.Read())
-                        {
-                            string peran = reader["peran"].ToString()!;
-
-                            Pengguna pengguna;
-
-                            if (peran == "Admin")
-                            {
-                                pengguna = new Admin();
-                            }
-                            else
-                            {
-                                pengguna = new Kasir();
-                            }
-
-                            pengguna.Id = Convert.ToInt32(reader["id"]);
-                            pengguna.Username = reader["username"].ToString()!;
-                            pengguna.Password = reader["password"].ToString()!;
-                            pengguna.Nama = reader["nama"].ToString()!;
-
-                            return pengguna;
-                        }
-                    }
-                }
+                userId = Convert.ToInt32(reader["id"]);
+                usernameValue = reader["username"].ToString()!;
+                storedPassword = reader["password"].ToString()!;
+                name = reader["nama"].ToString()!;
+                role = reader["peran"].ToString()!;
             }
 
-            return null;
+            if (!PasswordHasher.Verify(password, storedPassword, out var needsUpgrade)) return null;
+            if (needsUpgrade)
+            {
+                using var update = new NpgsqlCommand("UPDATE pengguna SET password = @password WHERE id = @id", conn);
+                update.Parameters.AddWithValue("@password", PasswordHasher.Hash(password));
+                update.Parameters.AddWithValue("@id", userId);
+                update.ExecuteNonQuery();
+            }
+
+            Pengguna pengguna = role switch
+            {
+                "Admin" => new Admin(),
+                "Kasir" => new Kasir(),
+                _ => throw new InvalidOperationException($"Role pengguna tidak dikenal: {role}")
+            };
+            pengguna.Id = userId;
+            pengguna.Username = usernameValue;
+            pengguna.Password = string.Empty;
+            pengguna.Nama = name;
+            return pengguna;
         }
     }
 }
