@@ -487,9 +487,10 @@
             lblSatuan.Dock = DockStyle.Fill;
             lblSatuan.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblSatuan.ForeColor = Color.FromArgb(27, 77, 46);
-            lblSatuan.Location = new Point(3, 300);
+            lblSatuan.Location = new Point(2, 300);
+            lblSatuan.Margin = new Padding(2, 0, 2, 0);
             lblSatuan.Name = "lblSatuan";
-            lblSatuan.Size = new Size(399, 35);
+            lblSatuan.Size = new Size(401, 35);
             lblSatuan.TabIndex = 8;
             lblSatuan.Text = "Satuan";
             // 
@@ -499,9 +500,10 @@
             cmbSatuan.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSatuan.Font = new Font("Segoe UI", 10F);
             cmbSatuan.Items.AddRange(new object[] { "butir", "tray", "box", "kg", "pak", "pcs" });
-            cmbSatuan.Location = new Point(3, 338);
+            cmbSatuan.Location = new Point(2, 337);
+            cmbSatuan.Margin = new Padding(2);
             cmbSatuan.Name = "cmbSatuan";
-            cmbSatuan.Size = new Size(399, 31);
+            cmbSatuan.Size = new Size(401, 31);
             cmbSatuan.TabIndex = 8;
             // 
             // actionLayout
@@ -1121,7 +1123,7 @@
             Font = new Font("Segoe UI", 9F);
             KeyPreview = true;
             Margin = new Padding(4);
-            MinimumSize = new Size(800, 550);
+            MinimumSize = new Size(799, 548);
             Name = "FormProduk";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Manajemen Produk dan Stok - Arbay Farm";

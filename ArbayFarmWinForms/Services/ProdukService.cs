@@ -15,7 +15,9 @@ namespace ArbayFarmWinForms.Services
             {
                 conn.Open();
 
-                string query = "SELECT * FROM produk ORDER BY id";
+                string query = @"SELECT id, nama, harga, stok, satuan
+                                 FROM produk
+                                 ORDER BY id";
 
                 using (var cmd = new NpgsqlCommand(query, conn))
                 using (var reader = cmd.ExecuteReader())
@@ -25,7 +27,7 @@ namespace ArbayFarmWinForms.Services
                         Produk produk = new Produk
                         {
                             Id = Convert.ToInt32(reader["id"]),
-                            Nama = reader["nama"].ToString()!,
+                            Nama = reader["nama"].ToString() ?? "",
                             Harga = Convert.ToDecimal(reader["harga"]),
                             Stok = Convert.ToInt32(reader["stok"]),
                             Satuan = reader["satuan"].ToString() ?? "butir"
@@ -38,10 +40,31 @@ namespace ArbayFarmWinForms.Services
 
             return daftarProduk;
         }
-    
+
+        // Validasi data produk
+        private void ValidasiProduk(Produk produk)
+        {
+            if (produk == null)
+                throw new ArgumentNullException(nameof(produk));
+
+            if (string.IsNullOrWhiteSpace(produk.Nama))
+                throw new ArgumentException("Nama produk wajib diisi.");
+
+            if (produk.Harga <= 0)
+                throw new ArgumentException("Harga produk harus lebih dari 0.");
+
+            if (produk.Stok < 0)
+                throw new ArgumentException("Stok produk tidak boleh negatif.");
+
+            if (string.IsNullOrWhiteSpace(produk.Satuan))
+                throw new ArgumentException("Satuan produk wajib diisi.");
+        }
+
         // Menambahkan produk
         public void Tambah(Produk produk)
         {
+            ValidasiProduk(produk);
+
             using (var conn = DatabaseHelper.GetConnection())
             {
                 conn.Open();
@@ -51,10 +74,10 @@ namespace ArbayFarmWinForms.Services
 
                 using (var cmd = new NpgsqlCommand(query, conn))
                 {
-                    cmd.Parameters.AddWithValue("@nama", produk.Nama);
+                    cmd.Parameters.AddWithValue("@nama", produk.Nama.Trim());
                     cmd.Parameters.AddWithValue("@harga", produk.Harga);
                     cmd.Parameters.AddWithValue("@stok", produk.Stok);
-                    cmd.Parameters.AddWithValue("@satuan", produk.Satuan);
+                    cmd.Parameters.AddWithValue("@satuan", produk.Satuan.Trim());
 
                     cmd.ExecuteNonQuery();
                 }
@@ -64,6 +87,11 @@ namespace ArbayFarmWinForms.Services
         // Mengubah produk
         public void Ubah(Produk produk)
         {
+            ValidasiProduk(produk);
+
+            if (produk.Id <= 0)
+                throw new ArgumentException("ID produk tidak valid.");
+
             using (var conn = DatabaseHelper.GetConnection())
             {
                 conn.Open();
@@ -78,12 +106,15 @@ namespace ArbayFarmWinForms.Services
                 using (var cmd = new NpgsqlCommand(query, conn))
                 {
                     cmd.Parameters.AddWithValue("@id", produk.Id);
-                    cmd.Parameters.AddWithValue("@nama", produk.Nama);
+                    cmd.Parameters.AddWithValue("@nama", produk.Nama.Trim());
                     cmd.Parameters.AddWithValue("@harga", produk.Harga);
                     cmd.Parameters.AddWithValue("@stok", produk.Stok);
-                    cmd.Parameters.AddWithValue("@satuan", produk.Satuan);
+                    cmd.Parameters.AddWithValue("@satuan", produk.Satuan.Trim());
 
-                    cmd.ExecuteNonQuery();
+                    int hasil = cmd.ExecuteNonQuery();
+
+                    if (hasil == 0)
+                        throw new Exception("Produk tidak ditemukan.");
                 }
             }
         }
@@ -91,6 +122,9 @@ namespace ArbayFarmWinForms.Services
         // Menghapus produk
         public void Hapus(int id)
         {
+            if (id <= 0)
+                throw new ArgumentException("ID produk tidak valid.");
+
             using (var conn = DatabaseHelper.GetConnection())
             {
                 conn.Open();
@@ -100,7 +134,11 @@ namespace ArbayFarmWinForms.Services
                 using (var cmd = new NpgsqlCommand(query, conn))
                 {
                     cmd.Parameters.AddWithValue("@id", id);
-                    cmd.ExecuteNonQuery();
+
+                    int hasil = cmd.ExecuteNonQuery();
+
+                    if (hasil == 0)
+                        throw new Exception("Produk tidak ditemukan.");
                 }
             }
         }

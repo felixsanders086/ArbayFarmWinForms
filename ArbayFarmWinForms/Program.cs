@@ -11,7 +11,10 @@ namespace ArbayFarmWinForms
         static void Main()
         {
             ApplicationConfiguration.Initialize();
-
+            if (!DatabaseHelper.TestConnection())
+            {
+                return;
+            }
             Application.Run(new FormLogin());
         }
     }

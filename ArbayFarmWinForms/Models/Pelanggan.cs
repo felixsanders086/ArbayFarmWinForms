@@ -1,5 +1,4 @@
-﻿using ArbayFarmWinForms.Services;
-
+﻿
 namespace ArbayFarmWinForms.Models
 {
     public class Pelanggan
@@ -9,13 +8,7 @@ namespace ArbayFarmWinForms.Models
         public string Telepon { get; set; } = "";
         public string Alamat { get; set; } = "";
 
-        // Mengambil riwayat transaksi milik pelanggan ini
-        public List<Transaksi> RiwayatPembelian()
-        {
-            return new PelangganService().GetRiwayat(Id);
-        }
-
-        // Memperbarui data pelanggan (belum disimpan ke database)
+        // Memperbarui data pelanggan
         public void UbahData(string nama, string telepon, string alamat)
         {
             Nama = nama;

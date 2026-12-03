@@ -48,11 +48,6 @@
             transactionBasket = new TableLayoutPanel();
             transactionBasketTitle = new Label();
             transactionGrid = new DataGridView();
-            transactionProductColumn = new DataGridViewTextBoxColumn();
-            transactionQuantityColumn = new DataGridViewTextBoxColumn();
-            transactionUnitColumn = new DataGridViewTextBoxColumn();
-            transactionUnitPriceColumn = new DataGridViewTextBoxColumn();
-            transactionSubtotalColumn = new DataGridViewTextBoxColumn();
             transactionFooter = new TableLayoutPanel();
             transactionSaveButton = new Button();
             transactionResetButton = new Button();
@@ -348,12 +343,10 @@
             transactionGrid.AllowUserToAddRows = false;
             transactionGrid.AllowUserToDeleteRows = false;
             transactionGrid.AllowUserToResizeRows = false;
-            transactionGrid.AutoGenerateColumns = false;
             transactionGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             transactionGrid.BackgroundColor = Color.White;
             transactionGrid.BorderStyle = BorderStyle.None;
             transactionGrid.ColumnHeadersHeight = 34;
-            transactionGrid.Columns.AddRange(new DataGridViewColumn[] { transactionProductColumn, transactionQuantityColumn, transactionUnitColumn, transactionUnitPriceColumn, transactionSubtotalColumn });
             transactionGrid.Dock = DockStyle.Fill;
             transactionGrid.Location = new Point(19, 61);
             transactionGrid.Margin = new Padding(4);
@@ -366,23 +359,6 @@
             transactionGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             transactionGrid.Size = new Size(1542, 466);
             transactionGrid.TabIndex = 1;
-            transactionProductColumn.DataPropertyName = "NamaProduk";
-            transactionProductColumn.HeaderText = "PRODUK";
-            transactionProductColumn.Name = "NamaProduk";
-            transactionQuantityColumn.DataPropertyName = "Jumlah";
-            transactionQuantityColumn.HeaderText = "JUMLAH";
-            transactionQuantityColumn.Name = "Jumlah";
-            transactionUnitColumn.DataPropertyName = "Satuan";
-            transactionUnitColumn.HeaderText = "SATUAN";
-            transactionUnitColumn.Name = "Satuan";
-            transactionUnitPriceColumn.DataPropertyName = "HargaSatuan";
-            transactionUnitPriceColumn.HeaderText = "HARGA SATUAN";
-            transactionUnitPriceColumn.Name = "HargaSatuan";
-            transactionUnitPriceColumn.DefaultCellStyle.Format = "'Rp' #,##0";
-            transactionSubtotalColumn.DataPropertyName = "Subtotal";
-            transactionSubtotalColumn.HeaderText = "SUBTOTAL";
-            transactionSubtotalColumn.Name = "Subtotal";
-            transactionSubtotalColumn.DefaultCellStyle.Format = "'Rp' #,##0";
             // 
             // transactionFooter
             // 
@@ -441,7 +417,7 @@
             // transactionPaymentPanel
             // 
             transactionPaymentPanel.ColumnCount = 1;
-            transactionPaymentPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
+            transactionPaymentPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 230F));
             transactionPaymentPanel.Controls.Add(transactionPaidLabel, 0, 0);
             transactionPaymentPanel.Controls.Add(transactionPaidAmount, 0, 1);
             transactionPaymentPanel.Dock = DockStyle.Fill;
@@ -515,7 +491,7 @@
             Controls.Add(transactionContent);
             Font = new Font("Segoe UI", 9F);
             Margin = new Padding(4);
-            MinimumSize = new Size(1346, 801);
+            MinimumSize = new Size(1346, 799);
             Name = "FormTransaksi";
             Text = "Transaksi Penjualan - Arbay Farm POS";
             transactionContent.ResumeLayout(false);

@@ -13,6 +13,11 @@ namespace ArbayFarmWinForms.Services
                 throw new Exception("Detail transaksi masih kosong.");
             }
 
+            if (transaksi.PenggunaId <= 0)
+            {
+                throw new Exception("Pengguna transaksi tidak valid.");
+            }
+
             using (var conn = DatabaseHelper.GetConnection())
             {
                 conn.Open();
@@ -23,12 +28,17 @@ namespace ArbayFarmWinForms.Services
                     {
                         decimal total = 0;
 
+                        // Menghitung total transaksi
                         foreach (var detail in daftarDetail)
                         {
                             if (detail.Jumlah <= 0)
-                            {
                                 throw new Exception("Jumlah produk harus lebih dari 0.");
-                            }
+
+                            if (detail.HargaSatuan < 0)
+                                throw new Exception("Harga produk tidak valid.");
+
+                            if (detail.ProdukId <= 0)
+                                throw new Exception("Produk tidak valid.");
 
                             detail.HitungSubtotal();
                             total += detail.Subtotal;
@@ -45,9 +55,13 @@ namespace ArbayFarmWinForms.Services
                         int transaksiId;
 
                         using (var cmd = new NpgsqlCommand(
-                            queryTransaksi, conn, (NpgsqlTransaction)transaction))
+                            queryTransaksi, conn, transaction))
                         {
-                            cmd.Parameters.AddWithValue("@tanggal", DateTime.SpecifyKind(DateTime.Now, DateTimeKind.Unspecified));
+                            cmd.Parameters.AddWithValue(
+                                "@tanggal",
+                                DateTime.SpecifyKind(
+                                    DateTime.Now,
+                                    DateTimeKind.Unspecified));
 
                             cmd.Parameters.AddWithValue(
                                 "@pelanggan_id",
@@ -73,7 +87,7 @@ namespace ArbayFarmWinForms.Services
                                 AND stok >= @jumlah";
 
                             using (var cmd = new NpgsqlCommand(
-                                queryStok, conn, (NpgsqlTransaction)transaction))
+                                queryStok, conn, transaction))
                             {
                                 cmd.Parameters.AddWithValue(
                                     "@jumlah", detail.Jumlah);
@@ -99,14 +113,16 @@ namespace ArbayFarmWinForms.Services
                                  @harga_satuan, @subtotal, @satuan)";
 
                             using (var cmd = new NpgsqlCommand(
-                                queryDetail, conn, (NpgsqlTransaction)transaction))
+                                queryDetail, conn, transaction))
                             {
                                 cmd.Parameters.AddWithValue(
                                     "@transaksi_id", transaksiId);
 
                                 cmd.Parameters.AddWithValue(
                                     "@produk_id", detail.ProdukId);
-                                cmd.Parameters.AddWithValue("@nama_produk", detail.NamaProduk);
+
+                                cmd.Parameters.AddWithValue(
+                                    "@nama_produk", detail.NamaProduk);
 
                                 cmd.Parameters.AddWithValue(
                                     "@jumlah", detail.Jumlah);
@@ -116,7 +132,9 @@ namespace ArbayFarmWinForms.Services
 
                                 cmd.Parameters.AddWithValue(
                                     "@subtotal", detail.Subtotal);
-                                cmd.Parameters.AddWithValue("@satuan", detail.Satuan);
+
+                                cmd.Parameters.AddWithValue(
+                                    "@satuan", detail.Satuan);
 
                                 cmd.ExecuteNonQuery();
                             }
@@ -130,7 +148,6 @@ namespace ArbayFarmWinForms.Services
                     }
                     catch
                     {
-                        // Membatalkan semua perubahan jika gagal
                         transaction.Rollback();
                         throw;
                     }

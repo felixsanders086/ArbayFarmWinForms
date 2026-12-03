@@ -182,9 +182,10 @@
             // 
             reportStartLabel.Dock = DockStyle.Fill;
             reportStartLabel.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
-            reportStartLabel.Location = new Point(212, 10);
+            reportStartLabel.Location = new Point(211, 10);
+            reportStartLabel.Margin = new Padding(2, 0, 2, 0);
             reportStartLabel.Name = "reportStartLabel";
-            reportStartLabel.Size = new Size(32, 60);
+            reportStartLabel.Size = new Size(34, 60);
             reportStartLabel.TabIndex = 2;
             reportStartLabel.Text = "Dari";
             reportStartLabel.TextAlign = ContentAlignment.MiddleRight;
@@ -194,18 +195,20 @@
             _tanggalAwal.Dock = DockStyle.Fill;
             _tanggalAwal.Font = new Font("Segoe UI", 8.5F);
             _tanggalAwal.Format = DateTimePickerFormat.Short;
-            _tanggalAwal.Location = new Point(250, 13);
+            _tanggalAwal.Location = new Point(249, 12);
+            _tanggalAwal.Margin = new Padding(2);
             _tanggalAwal.Name = "_tanggalAwal";
-            _tanggalAwal.Size = new Size(126, 26);
+            _tanggalAwal.Size = new Size(128, 26);
             _tanggalAwal.TabIndex = 3;
             // 
             // reportEndLabel
             // 
             reportEndLabel.Dock = DockStyle.Fill;
             reportEndLabel.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
-            reportEndLabel.Location = new Point(382, 10);
+            reportEndLabel.Location = new Point(381, 10);
+            reportEndLabel.Margin = new Padding(2, 0, 2, 0);
             reportEndLabel.Name = "reportEndLabel";
-            reportEndLabel.Size = new Size(29, 60);
+            reportEndLabel.Size = new Size(31, 60);
             reportEndLabel.TabIndex = 4;
             reportEndLabel.Text = "S.d.";
             reportEndLabel.TextAlign = ContentAlignment.MiddleRight;
@@ -215,9 +218,10 @@
             _tanggalAkhir.Dock = DockStyle.Fill;
             _tanggalAkhir.Font = new Font("Segoe UI", 8.5F);
             _tanggalAkhir.Format = DateTimePickerFormat.Short;
-            _tanggalAkhir.Location = new Point(417, 13);
+            _tanggalAkhir.Location = new Point(416, 12);
+            _tanggalAkhir.Margin = new Padding(2);
             _tanggalAkhir.Name = "_tanggalAkhir";
-            _tanggalAkhir.Size = new Size(126, 26);
+            _tanggalAkhir.Size = new Size(128, 26);
             _tanggalAkhir.TabIndex = 5;
             // 
             // reportShowButton
@@ -242,9 +246,10 @@
             reportDetailsButton.FlatStyle = FlatStyle.Flat;
             reportDetailsButton.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
             reportDetailsButton.ForeColor = Color.FromArgb(0, 43, 18);
-            reportDetailsButton.Location = new Point(699, 13);
+            reportDetailsButton.Location = new Point(698, 12);
+            reportDetailsButton.Margin = new Padding(2);
             reportDetailsButton.Name = "reportDetailsButton";
-            reportDetailsButton.Size = new Size(114, 54);
+            reportDetailsButton.Size = new Size(116, 56);
             reportDetailsButton.TabIndex = 6;
             reportDetailsButton.Text = "Detail transaksi";
             reportDetailsButton.UseVisualStyleBackColor = false;
@@ -306,7 +311,7 @@
             Controls.Add(reportContent);
             Font = new Font("Segoe UI", 9F);
             Margin = new Padding(4);
-            MinimumSize = new Size(1346, 801);
+            MinimumSize = new Size(1346, 799);
             Name = "FormLaporan";
             Text = "Laporan Penjualan - Arbay Farm POS";
             reportContent.ResumeLayout(false);

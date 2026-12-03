@@ -1,4 +1,5 @@
-﻿using Npgsql;
+﻿
+using Npgsql;
 using ArbayFarmWinForms.Models;
 
 namespace ArbayFarmWinForms.Services
@@ -54,8 +55,14 @@ namespace ArbayFarmWinForms.Services
                 using (var cmd = new NpgsqlCommand(query, conn))
                 {
                     cmd.Parameters.AddWithValue("@nama", pelanggan.Nama);
-                    cmd.Parameters.AddWithValue("@telepon", pelanggan.Telepon);
-                    cmd.Parameters.AddWithValue("@alamat", pelanggan.Alamat);
+                    cmd.Parameters.AddWithValue("@telepon",
+                        string.IsNullOrWhiteSpace(pelanggan.Telepon)
+                            ? DBNull.Value
+                            : pelanggan.Telepon);
+                    cmd.Parameters.AddWithValue("@alamat",
+                        string.IsNullOrWhiteSpace(pelanggan.Alamat)
+                            ? DBNull.Value
+                            : pelanggan.Alamat);
 
                     cmd.ExecuteNonQuery();
                 }
@@ -79,8 +86,14 @@ namespace ArbayFarmWinForms.Services
                 {
                     cmd.Parameters.AddWithValue("@id", pelanggan.Id);
                     cmd.Parameters.AddWithValue("@nama", pelanggan.Nama);
-                    cmd.Parameters.AddWithValue("@telepon", pelanggan.Telepon);
-                    cmd.Parameters.AddWithValue("@alamat", pelanggan.Alamat);
+                    cmd.Parameters.AddWithValue("@telepon",
+                        string.IsNullOrWhiteSpace(pelanggan.Telepon)
+                            ? DBNull.Value
+                            : pelanggan.Telepon);
+                    cmd.Parameters.AddWithValue("@alamat",
+                        string.IsNullOrWhiteSpace(pelanggan.Alamat)
+                            ? DBNull.Value
+                            : pelanggan.Alamat);
 
                     cmd.ExecuteNonQuery();
                 }
@@ -130,7 +143,9 @@ namespace ArbayFarmWinForms.Services
                             {
                                 Id = Convert.ToInt32(reader["id"]),
                                 Tanggal = Convert.ToDateTime(reader["tanggal"]),
-                                PelangganId = Convert.ToInt32(reader["pelanggan_id"]),
+                                PelangganId = reader["pelanggan_id"] == DBNull.Value
+                                    ? 0
+                                    : Convert.ToInt32(reader["pelanggan_id"]),
                                 PenggunaId = Convert.ToInt32(reader["pengguna_id"]),
                                 Total = Convert.ToDecimal(reader["total"])
                             });
