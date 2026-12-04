@@ -29,9 +29,10 @@ namespace ArbayFarmWinForms.Services
                             Id = Convert.ToInt32(reader["id"]),
                             Nama = reader["nama"].ToString() ?? "",
                             Harga = Convert.ToDecimal(reader["harga"]),
-                            Stok = Convert.ToInt32(reader["stok"]),
                             Satuan = reader["satuan"].ToString() ?? "butir"
                         };
+
+                        produk.UbahStok(Convert.ToInt32(reader["stok"]));
 
                         daftarProduk.Add(produk);
                     }

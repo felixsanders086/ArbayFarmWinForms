@@ -1,4 +1,8 @@
-﻿
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
 using ArbayFarmWinForms.Models;
 using ArbayFarmWinForms.Services;
 
@@ -356,13 +360,13 @@ namespace ArbayFarmWinForms.Forms
 
             try
             {
-                produk.Stok = checked(
-                    produk.Stok + decimal.ToInt32(nudTambahStok.Value)
-                );
+                int jumlahTambah = decimal.ToInt32(nudTambahStok.Value);
+                int stokBaru = checked(produk.Stok + jumlahTambah);
+
+                if (!produk.UbahStok(stokBaru))
+                    throw new Exception("Jumlah stok tidak valid.");
 
                 _produkService.Ubah(produk);
-
-                var jumlahTambah = nudTambahStok.Value;
 
                 LoadProduk();
 
@@ -409,7 +413,20 @@ namespace ArbayFarmWinForms.Forms
 
             produk.Nama = txtNamaProduk.Text.Trim();
             produk.Harga = nudHarga.Value;
-            produk.Stok = decimal.ToInt32(nudStok.Value);
+
+            if (!produk.UbahStok(decimal.ToInt32(nudStok.Value)))
+            {
+                MessageBox.Show(
+                    "Stok tidak boleh negatif.",
+                    "Validasi",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                nudStok.Focus();
+                return false;
+            }
+
             produk.Satuan = cmbSatuan.SelectedItem?.ToString() ?? "butir";
 
             return true;
